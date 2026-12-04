@@ -34,8 +34,8 @@ IFU, LSU, +agents --req--> [ N-agent arbiter ] --gnt--> bus FSM + muxes --> AHB-
 | `rho32` on Wally (`rv32i`) | Ran on Wally; reached `tohost`. The program does not compare `rho_out` or `path_out` itself. |
 | `rho32` expected values | Checked in a small interpreter (not Wally): all six workers give the values in the file header. |
 | `ctl32` | Assembles and links (LLVM); passes in the interpreter, and injected bugs make it fail at the expected test. **Not run on Wally.** |
-| `ebu_arb_n.sv` and testbench | Written. **Never compiled or simulated.** Algorithm checked against a Python model only. |
-| Integration into Wally's EBU | **Not done.** The existing arbiter's interface was read from `src/ebu/ebufsmarb.sv`; see Integration notes. |
+| `ebu_arb_n.sv` and testbench | Written. Algorithm simulated on Questa|
+| Integration into Wally's EBU | Integration into Wally done `src/ebu/ebufsmarb.sv`; see Integration notes. |
 | ASAP7 synthesis | Not started. |
 | DFT (scan insertion, coverage) | Not started. |
 | Multi-hart atomics | Not tested. One hart cannot break an LR/SC reservation. |
